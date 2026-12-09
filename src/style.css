@@ -1,0 +1,237 @@
+:root {
+  --gray: #c0c0c0;
+  --light: #ffffff;
+  --dark: #7b7b7b;
+  --cell: 24px;
+  --page-pad: 12px;
+}
+
+/* En pantallas táctiles las casillas son más grandes y el tablero se desplaza si no cabe. */
+@media (pointer: coarse) {
+  :root {
+    --cell: 32px;
+    --page-pad: 6px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: #008080;
+  font-family: Tahoma, Verdana, 'Segoe UI', sans-serif;
+  padding: 24px var(--page-pad);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.window {
+  display: inline-flex;
+  flex-direction: column;
+  max-width: 100%;
+  min-width: 0;
+  background: var(--gray);
+  border: 2px solid;
+  border-color: var(--light) #000 #000 var(--light);
+  box-shadow: inset -1px -1px 0 var(--dark), inset 1px 1px 0 #dfdfdf;
+  padding: 3px;
+}
+
+.titlebar {
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #fff;
+  font-weight: bold;
+  font-size: 13px;
+  padding: 3px 6px;
+}
+
+.menubar {
+  display: flex;
+  gap: 2px;
+  padding: 2px 0;
+}
+
+.menubar button {
+  font: inherit;
+  font-size: 12px;
+  background: none;
+  border: 1px solid transparent;
+  padding: 3px 8px;
+  color: #000;
+  cursor: pointer;
+}
+
+.menubar button:hover {
+  border-color: var(--light) var(--dark) var(--dark) var(--light);
+}
+
+.menubar button[aria-pressed='true'] {
+  border-color: var(--dark) var(--light) var(--light) var(--dark);
+  font-weight: bold;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  border: 3px solid;
+  border-color: var(--light) var(--dark) var(--dark) var(--light);
+  min-width: 0;
+}
+
+.sunken {
+  border: 3px solid;
+  border-color: var(--dark) var(--light) var(--light) var(--dark);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 5px;
+  border-width: 2px;
+}
+
+/* ---------- Contadores de siete segmentos ---------- */
+
+.counter {
+  display: flex;
+  gap: 2px;
+  background: #000;
+  padding: 2px;
+  border: 1px solid;
+  border-color: var(--dark) var(--light) var(--light) var(--dark);
+}
+
+.digit {
+  position: relative;
+  width: 13px;
+  height: 23px;
+}
+
+.seg {
+  position: absolute;
+  background: #400000;
+}
+
+.seg.on {
+  background: #ff0000;
+}
+
+.seg.a,
+.seg.d,
+.seg.g {
+  left: 2px;
+  width: 9px;
+  height: 2px;
+}
+
+.seg.a { top: 0; }
+.seg.g { top: 10.5px; }
+.seg.d { bottom: 0; }
+
+.seg.b,
+.seg.c,
+.seg.e,
+.seg.f {
+  width: 2px;
+  height: 8.5px;
+}
+
+.seg.b { top: 2px; right: 0; }
+.seg.c { bottom: 2px; right: 0; }
+.seg.e { bottom: 2px; left: 0; }
+.seg.f { top: 2px; left: 0; }
+
+/* ---------- Carita ---------- */
+
+.face {
+  width: 28px;
+  height: 28px;
+  padding: 2px;
+  background: var(--gray);
+  border: 2px solid;
+  border-color: var(--light) var(--dark) var(--dark) var(--light);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.face:active {
+  border-color: var(--dark) var(--light) var(--light) var(--dark);
+  padding: 3px 1px 1px 3px;
+}
+
+.face svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+/* ---------- Tablero ---------- */
+
+.board-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  touch-action: manipulation;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.board {
+  display: grid;
+  width: max-content;
+  touch-action: manipulation;
+}
+
+.cell {
+  width: var(--cell);
+  height: var(--cell);
+  background: var(--gray);
+  border: calc(var(--cell) / 8) solid;
+  border-color: var(--light) var(--dark) var(--dark) var(--light);
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+  font-size: calc(var(--cell) * 0.66);
+  line-height: 1;
+  cursor: default;
+}
+
+.cell.revealed {
+  border: none;
+  border-left: 1px solid var(--dark);
+  border-top: 1px solid var(--dark);
+}
+
+.cell.exploded {
+  background: #ff0000;
+}
+
+.cell svg {
+  width: 70%;
+  height: 70%;
+  display: block;
+  pointer-events: none;
+}
+
+.cell span {
+  pointer-events: none;
+}
